@@ -9,72 +9,45 @@
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="/src/styles/app.css">
   <style>
-    [hidden] {
-      display: none !important;
-    }
+    [hidden] { display: none !important; }
+    * { box-sizing: border-box; }
+
     .auth-wrap {
       min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 32px 16px;
-      background: radial-gradient(circle at top right, #ededff 0%, #fafafc 45%);
-    }
-    .auth-card {
-      width: 100%;
-      max-width: 460px;
-      background: #ffffff;
-      border: 1px solid #e5e5f0;
-      border-radius: 28px;
-      padding: 32px;
-      box-shadow: 0 20px 50px rgba(24, 24, 60, 0.08);
-    }
-    .auth-top {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
+      justify-content: center;
+      padding: 28px 16px;
+      background: radial-gradient(circle at top right, #e9e9ff 0%, #f6f7fc 48%, #eef2ff 100%);
+      gap: 16px;
     }
-    .auth-mascot {
-      width: 52px;
-      height: 52px;
-      border-radius: 14px;
-      background: #ededff;
-      object-fit: cover;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .auth-mascot.is-bouncing {
-      transform: scale(1.08) rotate(-6deg);
-    }
-    .auth-tabs {
+
+    .auth-shell {
       position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #f3f3f8;
-      padding: 5px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-    }
-    .auth-tab-glider {
-      position: absolute;
-      top: 5px;
-      left: 5px;
-      width: calc(50% - 5px);
-      height: calc(100% - 10px);
-      border-radius: 999px;
+      width: 100%;
+      max-width: 880px;
+      min-height: 560px;
       background: #ffffff;
-      box-shadow: 0 3px 12px rgba(81, 80, 255, 0.14);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
-      z-index: 0;
+      border-radius: 30px;
+      box-shadow: 0 24px 60px rgba(28, 28, 68, 0.14);
+      border: 1px solid #e5e6f2;
+      overflow: hidden;
     }
-    .auth-tabs.is-signup .auth-tab-glider {
-      transform: translateX(100%);
+
+    /* Mobile quick switcher (shown on small screens) */
+    .mobile-switch {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid #e5e6f2;
+      border-radius: 999px;
+      padding: 5px;
+      gap: 6px;
     }
-    .auth-tab {
-      position: relative;
-      z-index: 1;
-      appearance: none;
+    .mobile-switch button {
+      flex: 1;
       border: none;
       background: transparent;
       padding: 9px 14px;
@@ -84,46 +57,202 @@
       font-weight: 600;
       color: #5b5b74;
       cursor: pointer;
-      transition: color 0.25s ease;
     }
-    .auth-tab.is-active {
-      color: #111111;
+    .mobile-switch button.is-active {
+      background: #5150ff;
+      color: #ffffff;
     }
-    .auth-expand {
-      overflow: hidden;
-      max-height: 110px;
+
+    .form-container {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+      transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.45s ease;
+    }
+
+    .sign-in-container {
+      left: 0;
+      z-index: 2;
       opacity: 1;
-      transform: translateY(0);
-      transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.26s ease,
-                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-                  margin-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .auth-expand.is-collapsed {
-      max-height: 0;
+
+    .sign-up-container {
+      left: 0;
       opacity: 0;
-      transform: translateY(-8px);
-      margin-bottom: 0 !important;
+      z-index: 1;
       pointer-events: none;
     }
-    @keyframes authSwap {
-      0% { opacity: 0.25; transform: translateY(6px); }
-      100% { opacity: 1; transform: translateY(0); }
+
+    .auth-shell.right-panel-active .sign-in-container {
+      transform: translateX(100%);
+      opacity: 0;
+      pointer-events: none;
     }
-    .auth-swap {
-      animation: authSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+
+    .auth-shell.right-panel-active .sign-up-container {
+      transform: translateX(100%);
+      opacity: 1;
+      z-index: 5;
+      pointer-events: auto;
+      animation: showPanel 0.6s;
     }
+
+    @keyframes showPanel {
+      0%, 49.99% { opacity: 0; z-index: 1; }
+      50%, 100% { opacity: 1; z-index: 5; }
+    }
+
+    /* Sliding Indigo Overlay */
+    .overlay-container {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1), border-radius 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+      border-radius: 120px 0 0 100px;
+      z-index: 100;
+    }
+
+    .auth-shell.right-panel-active .overlay-container {
+      transform: translateX(-100%);
+      border-radius: 0 120px 100px 0;
+    }
+
+    .overlay {
+      background: linear-gradient(135deg, #4338ca 0%, #5150ff 50%, #7c7bff 100%);
+      color: #ffffff;
+      position: relative;
+      left: -100%;
+      height: 100%;
+      width: 200%;
+      transform: translateX(0);
+      transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .auth-shell.right-panel-active .overlay {
+      transform: translateX(50%);
+    }
+
+    .overlay-panel {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 0 42px;
+      text-align: center;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      transform: translateX(0);
+      transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .overlay-left {
+      transform: translateX(-20%);
+    }
+
+    .auth-shell.right-panel-active .overlay-left {
+      transform: translateX(0);
+    }
+
+    .overlay-right {
+      right: 0;
+      transform: translateX(0);
+    }
+
+    .auth-shell.right-panel-active .overlay-right {
+      transform: translateX(20%);
+    }
+
+    .overlay-mascot {
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .overlay-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .overlay-desc {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0 0 24px;
+      max-width: 300px;
+    }
+
+    .ghost-btn {
+      appearance: none;
+      background: transparent;
+      border: 1.5px solid #ffffff;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 11px 34px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .auth-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .form-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #111318;
+      letter-spacing: -0.02em;
+    }
+
+    .form-sub {
+      font-size: 13.5px;
+      color: #5b5b74;
+      margin: 0 0 16px;
+    }
+
+    .field-row {
+      margin-bottom: 12px;
+    }
+
     .pw-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
-    .pw-wrap .input {
-      padding-right: 46px;
-    }
+    .pw-wrap .input { padding-right: 52px; }
     .pw-toggle {
       position: absolute;
-      right: 10px;
+      right: 8px;
       appearance: none;
       border: none;
       background: transparent;
@@ -131,128 +260,216 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      padding: 6px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
     }
     .pw-toggle:hover { color: #5150ff; background: #ededff; }
+
     .auth-alert {
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 13.5px;
-      margin-bottom: 16px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
       display: none;
     }
     .auth-alert.is-visible { display: block; }
     .auth-alert.is-error { background: #ffe3e1; color: #b91c1c; border: 1px solid #f5b4b2; }
     .auth-alert.is-success { background: #def6e4; color: #166534; border: 1px solid #a8e2b8; }
-    .auth-alert.is-info { background: #ededff; color: #3d3cc7; border: 1px solid #cfd0ff; }
-    .auth-footer-links {
+
+    .auth-links-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 16px;
-      font-size: 13.5px;
-      color: #5b5b74;
+      margin-top: 12px;
+      font-size: 13px;
     }
     .auth-link-btn {
       background: none;
       border: none;
       padding: 0;
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: #5150ff;
       cursor: pointer;
       text-decoration: none;
     }
+
+    .auth-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 880px;
+    }
+
     .sb-setup-box {
       background: #fafafc;
       border: 1px dashed #c7c7e2;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 18px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      width: 100%;
+      max-width: 880px;
+    }
+
+    @media (max-width: 780px) {
+      .mobile-switch { display: flex; }
+      .auth-shell { min-height: auto; max-width: 440px; }
+      .overlay-container { display: none; }
+      .form-container {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 28px 24px;
+        transform: none !important;
+      }
+      .sign-up-container { display: none; }
+      .auth-shell.right-panel-active .sign-in-container { display: none; }
+      .auth-shell.right-panel-active .sign-up-container {
+        display: flex;
+        opacity: 1;
+        pointer-events: auto;
+      }
     }
   </style>
 </head>
 <body>
   <div class="auth-wrap">
-    <div class="auth-card">
-      <div class="auth-top">
-        <a class="app-brand" href="./index.html" aria-label="QuantumSeal home">
-          <svg viewBox="0 0 27.3945 27.3945" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="27.3945" height="27.3945" rx="5.4789" fill="#5150FF"/>
-            <path d="M6.52945 5.90793H8.16324L7.33316 6.74484L7.77066 7.2009L9.05289 5.90793H10.5519L8.50894 7.96945L8.94644 8.42551L11.4406 5.90793H12.9396L9.68472 9.19406L10.1222 9.65012L13.8293 5.90793H15.3283L10.8605 10.4187L11.2589 10.8337L16.1378 5.90793H17.6378L11.9972 11.6023L12.3957 12.0173L18.4464 5.90793H19.9455L13.133 12.7859L13.5216 13.1902L20.7355 5.90793H22.2345L14.2599 13.9597L21.2423 21.2312H6.52847V5.90695L6.52945 5.90793Z" fill="white"/>
-          </svg>
-          <span>QuantumSeal</span>
-        </a>
-        <img class="auth-mascot" src="./analyst-mascot.webp" alt="Cryptora mascot">
+    <div class="sb-setup-box" id="sb-setup-box" hidden>
+      <div class="field-row" style="margin-bottom:8px;">
+        <label class="field-label" for="sb-url-input">Supabase Project URL (<code>https://&lt;ref&gt;.supabase.co</code>)</label>
+        <input id="sb-url-input" class="input" type="url" placeholder="https://your-project-ref.supabase.co">
       </div>
+      <button type="button" class="btn btn--sm btn--indigo" id="btn-save-sb-url">Connect Supabase URL</button>
+    </div>
 
-      <h1 class="card-title" id="auth-heading" style="font-size:24px;">Access QuantumSeal</h1>
-      <p class="card-desc" id="auth-sub">Sign in to manage post-quantum keys, sign packages, and inspect Tamper X-Ray forensics.</p>
+    <div class="mobile-switch" id="mobile-switch">
+      <button type="button" class="is-active" id="mob-signin">Sign In</button>
+      <button type="button" id="mob-signup">Sign Up</button>
+    </div>
 
-      <div class="sb-setup-box" id="sb-setup-box" hidden>
-        <div class="field-row" style="margin-bottom:10px;">
-          <label class="field-label" for="sb-url-input">Supabase Project URL (<code>https://&lt;ref&gt;.supabase.co</code>)</label>
-          <input id="sb-url-input" class="input" type="url" placeholder="https://your-project-ref.supabase.co">
-        </div>
-        <button type="button" class="btn btn--sm btn--indigo" id="btn-save-sb-url">Connect Supabase URL</button>
-      </div>
-
-      <div class="auth-tabs" id="auth-mode-tabs">
-        <span class="auth-tab-glider" aria-hidden="true"></span>
-        <button type="button" class="auth-tab is-active" data-auth-mode="signin">Sign In</button>
-        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
-      </div>
-
-      <div class="auth-alert" id="auth-alert" role="alert"></div>
-
-      <form id="auth-form" novalidate>
-        <div class="field-row auth-expand is-collapsed" id="field-fullname">
-          <label class="field-label" for="auth-fullname">Full Name</label>
-          <input id="auth-fullname" class="input" type="text" autocomplete="name" placeholder="Ada Lovelace">
+    <div class="auth-shell" id="auth-shell">
+      <!-- SIGN IN PANEL (Left) -->
+      <div class="form-container sign-in-container">
+        <div class="auth-brand-row">
+          <a class="app-brand" href="./index.html" aria-label="QuantumSeal home">
+            <svg viewBox="0 0 27.3945 27.3945" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="27.3945" height="27.3945" rx="5.4789" fill="#5150FF"/>
+              <path d="M6.52945 5.90793H8.16324L7.33316 6.74484L7.77066 7.2009L9.05289 5.90793H10.5519L8.50894 7.96945L8.94644 8.42551L11.4406 5.90793H12.9396L9.68472 9.19406L10.1222 9.65012L13.8293 5.90793H15.3283L10.8605 10.4187L11.2589 10.8337L16.1378 5.90793H17.6378L11.9972 11.6023L12.3957 12.0173L18.4464 5.90793H19.9455L13.133 12.7859L13.5216 13.1902L20.7355 5.90793H22.2345L14.2599 13.9597L21.2423 21.2312H6.52847V5.90695L6.52945 5.90793Z" fill="white"/>
+            </svg>
+            <span>QuantumSeal</span>
+          </a>
         </div>
 
-        <div class="field-row">
-          <label class="field-label" for="auth-email">Work Email</label>
-          <input id="auth-email" class="input" type="email" autocomplete="email" required placeholder="you@company.com">
+        <h1 class="form-title" id="signin-heading">Sign In</h1>
+        <p class="form-sub" id="signin-sub">Use your QuantumSeal email &amp; password</p>
+
+        <div class="auth-alert" id="signin-alert" role="alert"></div>
+
+        <form id="signin-form" novalidate>
+          <div class="field-row">
+            <label class="field-label" for="signin-email">Work Email</label>
+            <input id="signin-email" class="input" type="email" autocomplete="email" required placeholder="you@company.com">
+          </div>
+
+          <div class="field-row" id="signin-pw-row">
+            <label class="field-label" for="signin-password">Password</label>
+            <div class="pw-wrap">
+              <input id="signin-password" class="input" type="password" autocomplete="current-password" placeholder="Enter your password">
+              <button type="button" class="pw-toggle" data-pw-toggle="signin-password">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--indigo" id="signin-submit-btn" style="width:100%;padding:12px 18px;font-size:14.5px;margin-top:4px;">
+            SIGN IN
+          </button>
+        </form>
+
+        <div class="auth-links-row">
+          <button type="button" class="auth-link-btn" id="btn-forgot-pw">Forgot your password?</button>
+          <a class="auth-link-btn" href="./index.html">← Home</a>
+        </div>
+      </div>
+
+      <!-- SIGN UP PANEL (Right) -->
+      <div class="form-container sign-up-container">
+        <div class="auth-brand-row">
+          <a class="app-brand" href="./index.html" aria-label="QuantumSeal home">
+            <svg viewBox="0 0 27.3945 27.3945" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="27.3945" height="27.3945" rx="5.4789" fill="#5150FF"/>
+              <path d="M6.52945 5.90793H8.16324L7.33316 6.74484L7.77066 7.2009L9.05289 5.90793H10.5519L8.50894 7.96945L8.94644 8.42551L11.4406 5.90793H12.9396L9.68472 9.19406L10.1222 9.65012L13.8293 5.90793H15.3283L10.8605 10.4187L11.2589 10.8337L16.1378 5.90793H17.6378L11.9972 11.6023L12.3957 12.0173L18.4464 5.90793H19.9455L13.133 12.7859L13.5216 13.1902L20.7355 5.90793H22.2345L14.2599 13.9597L21.2423 21.2312H6.52847V5.90695L6.52945 5.90793Z" fill="white"/>
+            </svg>
+            <span>QuantumSeal</span>
+          </a>
         </div>
 
-        <div class="field-row auth-expand" id="field-password">
-          <label class="field-label" for="auth-password">Password</label>
-          <div class="pw-wrap">
-            <input id="auth-password" class="input" type="password" autocomplete="current-password" placeholder="At least 6 characters">
-            <button type="button" class="pw-toggle" data-pw-toggle="auth-password">Show</button>
+        <h1 class="form-title">Create Account</h1>
+        <p class="form-sub">Register with Supabase to persist PQC keys &amp; logs</p>
+
+        <div class="auth-alert" id="signup-alert" role="alert"></div>
+
+        <form id="signup-form" novalidate>
+          <div class="field-row">
+            <label class="field-label" for="signup-fullname">Full Name</label>
+            <input id="signup-fullname" class="input" type="text" autocomplete="name" placeholder="Ada Lovelace">
+          </div>
+
+          <div class="field-row">
+            <label class="field-label" for="signup-email">Work Email</label>
+            <input id="signup-email" class="input" type="email" autocomplete="email" required placeholder="you@company.com">
+          </div>
+
+          <div class="field-row">
+            <label class="field-label" for="signup-password">Password</label>
+            <div class="pw-wrap">
+              <input id="signup-password" class="input" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+              <button type="button" class="pw-toggle" data-pw-toggle="signup-password">Show</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="field-label" for="signup-confirm">Confirm Password</label>
+            <div class="pw-wrap">
+              <input id="signup-confirm" class="input" type="password" autocomplete="new-password" placeholder="Re-enter password">
+              <button type="button" class="pw-toggle" data-pw-toggle="signup-confirm">Show</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--indigo" id="signup-submit-btn" style="width:100%;padding:12px 18px;font-size:14.5px;margin-top:4px;">
+            SIGN UP
+          </button>
+        </form>
+      </div>
+
+      <!-- SLIDING OVERLAY -->
+      <div class="overlay-container">
+        <div class="overlay">
+          <div class="overlay-panel overlay-left">
+            <img class="overlay-mascot" src="./analyst-mascot.webp" alt="Cryptora mascot">
+            <h2 class="overlay-title">Welcome Back!</h2>
+            <p class="overlay-desc">Sign in with your QuantumSeal credentials to access your post-quantum dashboard and Tamper X-Ray.</p>
+            <button type="button" class="ghost-btn" id="btn-slide-signin">Sign In</button>
+          </div>
+          <div class="overlay-panel overlay-right">
+            <img class="overlay-mascot" src="./analyst-mascot.webp" alt="Cryptora mascot">
+            <h2 class="overlay-title">Hello, Publisher!</h2>
+            <p class="overlay-desc">Create your QuantumSeal account to sign packages with ML-DSA-65 and detect quantum-era tampering.</p>
+            <button type="button" class="ghost-btn" id="btn-slide-signup">Sign Up</button>
           </div>
         </div>
-
-        <div class="field-row auth-expand is-collapsed" id="field-confirm">
-          <label class="field-label" for="auth-confirm">Confirm Password</label>
-          <div class="pw-wrap">
-            <input id="auth-confirm" class="input" type="password" autocomplete="new-password" placeholder="Re-enter password">
-            <button type="button" class="pw-toggle" data-pw-toggle="auth-confirm">Show</button>
-          </div>
-        </div>
-
-        <button type="submit" class="btn btn--indigo" id="auth-submit-btn" style="width:100%;padding:13px 18px;font-size:15px;">
-          Sign In to QuantumSeal
-        </button>
-      </form>
-
-      <div class="auth-footer-links">
-        <button type="button" class="auth-link-btn" id="btn-forgot-pw">Forgot password?</button>
-        <a class="auth-link-btn" href="./index.html">← Back to home</a>
       </div>
+    </div>
 
-      <div style="margin-top:18px;padding-top:16px;border-top:1px solid #ededf5;text-align:center;">
-        <button type="button" class="btn" id="btn-demo-bypass" style="width:100%;padding:11px 16px;border-radius:14px;background:#f4f4ff;color:#3d3cc7;border:1px solid #d5d5ff;font-weight:600;cursor:pointer;">
-          Skip Login — Launch Instant Demo →
-        </button>
-      </div>
+    <div class="auth-bottom-bar">
+      <button type="button" class="btn" id="btn-demo-bypass" style="padding:11px 22px;border-radius:999px;background:#ffffff;color:#3d3cc7;border:1px solid #cfd0ff;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(81,80,255,0.08);">
+        Skip Login — Launch Instant Demo →
+      </button>
     </div>
   </div>
 
   <script type="module" src="/src/auth.js"></script>
 </body>
 </html>
-
