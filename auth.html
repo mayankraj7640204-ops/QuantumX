@@ -9,6 +9,9 @@
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
   <link rel="stylesheet" href="/src/styles/app.css">
   <style>
+    [hidden] {
+      display: none !important;
+    }
     .auth-wrap {
       min-height: 100svh;
       display: grid;
@@ -37,8 +40,13 @@
       border-radius: 14px;
       background: #ededff;
       object-fit: cover;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-mascot.is-bouncing {
+      transform: scale(1.08) rotate(-6deg);
     }
     .auth-tabs {
+      position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
@@ -47,7 +55,25 @@
       border-radius: 999px;
       margin-bottom: 22px;
     }
+    .auth-tab-glider {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      height: calc(100% - 10px);
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 3px 12px rgba(81, 80, 255, 0.14);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .auth-tabs.is-signup .auth-tab-glider {
+      transform: translateX(100%);
+    }
     .auth-tab {
+      position: relative;
+      z-index: 1;
       appearance: none;
       border: none;
       background: transparent;
@@ -58,11 +84,34 @@
       font-weight: 600;
       color: #5b5b74;
       cursor: pointer;
+      transition: color 0.25s ease;
     }
     .auth-tab.is-active {
-      background: #ffffff;
       color: #111111;
-      box-shadow: 0 2px 8px rgba(17, 17, 34, 0.08);
+    }
+    .auth-expand {
+      overflow: hidden;
+      max-height: 110px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.26s ease,
+                  transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin-bottom 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .auth-expand.is-collapsed {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      margin-bottom: 0 !important;
+      pointer-events: none;
+    }
+    @keyframes authSwap {
+      0% { opacity: 0.25; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .auth-swap {
+      animation: authSwap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .pw-wrap {
       position: relative;
@@ -151,6 +200,7 @@
       </div>
 
       <div class="auth-tabs" id="auth-mode-tabs">
+        <span class="auth-tab-glider" aria-hidden="true"></span>
         <button type="button" class="auth-tab is-active" data-auth-mode="signin">Sign In</button>
         <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
       </div>
@@ -158,7 +208,7 @@
       <div class="auth-alert" id="auth-alert" role="alert"></div>
 
       <form id="auth-form" novalidate>
-        <div class="field-row" id="field-fullname" hidden>
+        <div class="field-row auth-expand is-collapsed" id="field-fullname">
           <label class="field-label" for="auth-fullname">Full Name</label>
           <input id="auth-fullname" class="input" type="text" autocomplete="name" placeholder="Ada Lovelace">
         </div>
@@ -168,7 +218,7 @@
           <input id="auth-email" class="input" type="email" autocomplete="email" required placeholder="you@company.com">
         </div>
 
-        <div class="field-row" id="field-password">
+        <div class="field-row auth-expand" id="field-password">
           <label class="field-label" for="auth-password">Password</label>
           <div class="pw-wrap">
             <input id="auth-password" class="input" type="password" autocomplete="current-password" placeholder="At least 6 characters">
@@ -176,7 +226,7 @@
           </div>
         </div>
 
-        <div class="field-row" id="field-confirm" hidden>
+        <div class="field-row auth-expand is-collapsed" id="field-confirm">
           <label class="field-label" for="auth-confirm">Confirm Password</label>
           <div class="pw-wrap">
             <input id="auth-confirm" class="input" type="password" autocomplete="new-password" placeholder="Re-enter password">

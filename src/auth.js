@@ -68,36 +68,57 @@ function clearAlert() {
   alertEl.textContent = '';
 }
 
+const tabsContainer = document.getElementById('auth-mode-tabs');
+const mascotEl = document.querySelector('.auth-mascot');
+
+function triggerSwapAnim(el) {
+  if (!el) return;
+  el.classList.remove('auth-swap');
+  void el.offsetWidth;
+  el.classList.add('auth-swap');
+}
+
 function setMode(nextMode) {
   mode = nextMode;
   clearAlert();
   modeTabs.forEach((t) => t.classList.toggle('is-active', t.dataset.authMode === nextMode));
+  if (tabsContainer) {
+    tabsContainer.classList.toggle('is-signup', nextMode === 'signup');
+  }
+  if (mascotEl) {
+    mascotEl.classList.add('is-bouncing');
+    setTimeout(() => mascotEl.classList.remove('is-bouncing'), 260);
+  }
 
   if (nextMode === 'signin') {
-    fieldFullName.hidden = true;
-    fieldPassword.hidden = false;
-    fieldConfirm.hidden = true;
+    fieldFullName.classList.add('is-collapsed');
+    fieldPassword.classList.remove('is-collapsed');
+    fieldConfirm.classList.add('is-collapsed');
     headingEl.textContent = 'Access QuantumSeal';
     subEl.textContent = 'Sign in to manage post-quantum keys, sign packages, and inspect Tamper X-Ray forensics.';
     submitBtn.textContent = 'Sign In to QuantumSeal';
     forgotBtn.textContent = 'Forgot password?';
   } else if (nextMode === 'signup') {
-    fieldFullName.hidden = false;
-    fieldPassword.hidden = false;
-    fieldConfirm.hidden = false;
+    fieldFullName.classList.remove('is-collapsed');
+    fieldPassword.classList.remove('is-collapsed');
+    fieldConfirm.classList.remove('is-collapsed');
     headingEl.textContent = 'Create Publisher Account';
     subEl.textContent = 'Register with Supabase to persist your public keys, package manifests, and security audit trail.';
     submitBtn.textContent = 'Create Account';
     forgotBtn.textContent = 'Forgot password?';
   } else {
-    fieldFullName.hidden = true;
-    fieldPassword.hidden = true;
-    fieldConfirm.hidden = true;
+    fieldFullName.classList.add('is-collapsed');
+    fieldPassword.classList.add('is-collapsed');
+    fieldConfirm.classList.add('is-collapsed');
     headingEl.textContent = 'Reset Password';
     subEl.textContent = 'Enter your registered email and we will send a Supabase password reset link.';
     submitBtn.textContent = 'Send Reset Link';
     forgotBtn.textContent = 'Back to Sign In';
   }
+
+  triggerSwapAnim(headingEl);
+  triggerSwapAnim(subEl);
+  triggerSwapAnim(submitBtn);
 }
 
 modeTabs.forEach((t) => t.addEventListener('click', () => setMode(t.dataset.authMode)));
