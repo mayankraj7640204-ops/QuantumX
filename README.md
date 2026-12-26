@@ -166,5 +166,5 @@ npm run build
 ---
 
 <p align="center">
-  <img src="./docs/christmas-village-footer.svg" alt="QuantumSeal Christmas Footer" width="100%" />
+  <img src="./docs/christmas-typing-footer.svg" alt="QuantumSeal Christmas Typing Footer" width="100%" />
 </p>
