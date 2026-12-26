@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/christmas-banner.svg" alt="QuantumSeal Christmas Animated Banner" width="100%" />
+  <img src="./docs/christmas-village-banner.svg" alt="QuantumSeal Christmas Animated Banner" width="100%" />
 </p>
 
 <h1 align="center">QuantumSeal — Post-Quantum Software Package Verification</h1>
@@ -162,5 +162,5 @@ npm run build
 ---
 
 <p align="center">
-  <img src="./docs/christmas-footer.svg" alt="QuantumSeal Christmas Footer" width="100%" />
+  <img src="./docs/christmas-village-footer.svg" alt="QuantumSeal Christmas Footer" width="100%" />
 </p>
