@@ -1,0 +1,94 @@
+<svg width="960" height="210" viewBox="0 0 960 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="termBg" x1="0" y1="0" x2="960" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1124"/>
+      <stop offset="100%" stop-color="#131B36"/>
+    </linearGradient>
+    <linearGradient id="termBorder" x1="0" y1="0" x2="960" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5150FF" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes typeLine1 {
+      0% { width: 0px; }
+      18%, 94% { width: 840px; }
+      100% { width: 0px; }
+    }
+    @keyframes typeLine2 {
+      0%, 18% { width: 0px; }
+      36%, 94% { width: 840px; }
+      100% { width: 0px; }
+    }
+    @keyframes typeLine3 {
+      0%, 36% { width: 0px; }
+      54%, 94% { width: 840px; }
+      100% { width: 0px; }
+    }
+    @keyframes typeLine4 {
+      0%, 54% { width: 0px; }
+      70%, 94% { width: 840px; }
+      100% { width: 0px; }
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes fadeCycle {
+      0%, 92% { opacity: 1; }
+      97%, 100% { opacity: 0.15; }
+    }
+
+    .clip1 { animation: typeLine1 14s steps(68, end) infinite; }
+    .clip2 { animation: typeLine2 14s steps(64, end) infinite; }
+    .clip3 { animation: typeLine3 14s steps(68, end) infinite; }
+    .clip4 { animation: typeLine4 14s steps(62, end) infinite; }
+    .cursor { animation: blinkCursor 0.8s infinite; }
+    .lines-wrap { animation: fadeCycle 14s linear infinite; }
+  </style>
+
+  <!-- Terminal Card -->
+  <rect x="1" y="1" width="958" height="208" rx="14" fill="url(#termBg)" stroke="url(#termBorder)" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <path d="M1 15 C1 7.268 7.268 1 15 1 H945 C952.732 1 959 7.268 959 15 V38 H1 V15 Z" fill="#17203F"/>
+  <circle cx="24" cy="20" r="5.5" fill="#EF4444"/>
+  <circle cx="42" cy="20" r="5.5" fill="#F59E0B"/>
+  <circle cx="60" cy="20" r="5.5" fill="#10B981"/>
+  <text x="480" y="24" text-anchor="middle" fill="#9FB3DA" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">cryptora@quantumseal ~ live-overview</text>
+
+  <!-- ClipPaths for Staged Keyboard Typing -->
+  <defs>
+    <clipPath id="c1"><rect class="clip1" x="28" y="54" width="0" height="28"/></clipPath>
+    <clipPath id="c2"><rect class="clip2" x="28" y="88" width="0" height="28"/></clipPath>
+    <clipPath id="c3"><rect class="clip3" x="28" y="122" width="0" height="28"/></clipPath>
+    <clipPath id="c4"><rect class="clip4" x="28" y="156" width="0" height="28"/></clipPath>
+  </defs>
+
+  <g class="lines-wrap" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14.5" font-weight="500">
+    <!-- Line 1 -->
+    <g clip-path="url(#c1)">
+      <text x="28" y="74" fill="#60A5FA">$ <tspan fill="#E2E8F0">Sign packages with </tspan><tspan fill="#A5B4FC" font-weight="700">ML-DSA (FIPS 204)</tspan><tspan fill="#E2E8F0"> &amp; </tspan><tspan fill="#A5B4FC" font-weight="700">SLH-DSA (FIPS 205)</tspan><tspan fill="#E2E8F0"> in-browser</tspan></text>
+    </g>
+
+    <!-- Line 2 -->
+    <g clip-path="url(#c2)">
+      <text x="28" y="108" fill="#34D399">✓ <tspan fill="#E2E8F0">Verify integrity via </tspan><tspan fill="#6EE7B7" font-weight="700">SHA3-256 + 64KB Merkle trees</tspan><tspan fill="#E2E8F0"> &amp; 7 security verdicts</tspan></text>
+    </g>
+
+    <!-- Line 3 -->
+    <g clip-path="url(#c3)">
+      <text x="28" y="142" fill="#FBBF24">⚡ <tspan fill="#E2E8F0">Inspect modified bytes, file diffs &amp; attack type with </tspan><tspan fill="#FDE68A" font-weight="700">Tamper X-Ray</tspan></text>
+    </g>
+
+    <!-- Line 4 -->
+    <g clip-path="url(#c4)">
+      <text x="28" y="176" fill="#F472B6">🔒 <tspan fill="#E2E8F0">Zero private key upload — </tspan><tspan fill="#F9A8D4" font-weight="700">100% client-side PQC</tspan><tspan fill="#E2E8F0"> + Supabase RLS</tspan></text>
+    </g>
+  </g>
+
+  <!-- Blinking Cursor -->
+  <rect class="cursor" x="780" y="162" width="9" height="17" rx="1.5" fill="#818CF8"/>
+</svg>
