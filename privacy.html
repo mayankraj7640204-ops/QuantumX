@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cryptora — Security &amp; Post-Quantum Key Architecture</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/src/styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <a class="app-brand" href="./index.html">
+        <svg viewBox="0 0 27.3945 27.3945" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="27.3945" height="27.3945" rx="5.4789" fill="#5150FF"/>
+          <path d="M6.52945 5.90793H8.16324L7.33316 6.74484L7.77066 7.2009L9.05289 5.90793H10.5519L8.50894 7.96945L8.94644 8.42551L11.4406 5.90793H12.9396L9.68472 9.19406L10.1222 9.65012L13.8293 5.90793H15.3283L10.8605 10.4187L11.2589 10.8337L16.1378 5.90793H17.6378L11.9972 11.6023L12.3957 12.0173L18.4464 5.90793H19.9455L13.133 12.7859L13.5216 13.1902L20.7355 5.90793H22.2345L14.2599 13.9597L21.2423 21.2312H6.52847V5.90695L6.52945 5.90793Z" fill="white"/>
+        </svg>
+        <span>Cryptora</span>
+      </a>
+      <div class="btn-row">
+        <a class="btn" href="./index.html">← Landing Page</a>
+        <a class="btn btn--indigo" href="./app.html">Open PQC Workbench</a>
+      </div>
+    </header>
+
+    <section class="app-hero-banner">
+      <div class="app-hero-left">
+        <img class="app-mascot" src="./analyst-mascot.webp" alt="Cryptora mascot">
+        <div>
+          <p class="app-hero-eyebrow">Security Architecture</p>
+          <h1 class="app-hero-title">How Cryptora Protects Your Signing Keys</h1>
+          <p class="app-hero-sub">100% client-side NIST FIPS 204 ML-DSA cryptography — zero private key transmission.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel-grid">
+      <div class="card">
+        <h2 class="card-title">Local Key Generation &amp; Signing</h2>
+        <p class="card-desc">All key pairs (ML-DSA-44, ML-DSA-65, ML-DSA-87, Ed25519, ECDSA P-256) are generated inside your local browser runtime via <code>@noble/post-quantum</code> and <code>@noble/curves</code>. Private keys and uploaded binaries never leave your machine.</p>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Three-Layer Verification Gate</h2>
+        <p class="card-desc">Every verification pass enforces: (1) Revocation Registry lookup by Key ID, (2) SHA-256 payload digest + byte-length verification, and (3) Lattice-based ML-DSA signature verification against the canonical <code>CRYPTORA-PQC-V1</code> manifest.</p>
+      </div>
+      <div class="card card--full">
+        <h2 class="card-title">Why ML-DSA (CRYSTALS-Dilithium)?</h2>
+        <p class="card-desc" style="margin-bottom:0;">Standardized as NIST FIPS 204, ML-DSA replaces Shor-vulnerable RSA and ECDSA signatures with hard Module-LWE / Module-SIS lattice assumptions—preserving sub-millisecond package verification while protecting software supply chains against "harvest-now, forge-later" quantum adversaries.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

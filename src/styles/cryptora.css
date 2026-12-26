@@ -1,0 +1,840 @@
+/* Cryptora brand lockup & interactive PQC workspace preview overrides (preserving kerny.css layout & scroll system) */
+
+@keyframes cryptora-word-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.32em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.heading-motion-enabled .heading-reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 0.32em, 0);
+  white-space: pre-wrap;
+}
+
+.heading-motion-enabled .heading-reveal.is-heading-visible .heading-reveal-word {
+  animation: cryptora-word-reveal 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--heading-start-delay, 0ms) + var(--word-delay));
+}
+
+@media (min-width: 1025px) {
+  .hero-title {
+    width: calc(910 * var(--u));
+    line-height: 98%;
+  }
+  .problem-title {
+    width: calc(1080 * var(--u));
+  }
+  .heatmaps-card-content {
+    top: calc(336 * var(--u)) !important;
+  }
+}
+
+/* Prevent fixed-height/fixed-width title overlaps when Cryptora PQC copy wraps */
+.analyst-card-title,
+.analytics-card-title,
+.testing-card-title,
+.heatmaps-card-title,
+.heatmaps-card-content,
+.problem-card-title {
+  height: auto !important;
+}
+
+.teammate-heading-line--first {
+  width: auto !important;
+  gap: calc(14 * var(--u)) !important;
+}
+
+.teammate-brand {
+  width: auto !important;
+  height: auto !important;
+}
+
+.teammate-trademark {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  align-self: flex-start;
+  margin-top: calc(10 * var(--u));
+  margin-left: calc(-10 * var(--u));
+  margin-right: calc(4 * var(--u));
+}
+
+@media (max-width: 1024px) {
+  .teammate-trademark {
+    margin-top: calc(4 * var(--u));
+    margin-left: calc(-8 * var(--u));
+  }
+}
+
+.site-nav .brand {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: calc(28 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  text-decoration: none;
+}
+
+.brand-mark-svg {
+  width: calc(27.4 * var(--u));
+  height: calc(27.4 * var(--u));
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-wordmark {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: calc(20 * var(--u));
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: calc(-0.6 * var(--u));
+  color: #111111;
+  transition: color 180ms ease-out;
+  white-space: nowrap;
+}
+
+.site-nav.is-over-dark .brand-wordmark {
+  color: #ffffff;
+}
+
+.site-nav .brand:hover .brand-wordmark,
+.site-nav .brand:focus-visible .brand-wordmark {
+  color: #5150ff;
+}
+
+.site-nav.is-over-dark .brand:hover .brand-wordmark,
+.site-nav.is-over-dark .brand:focus-visible .brand-wordmark {
+  color: #7877ff;
+}
+
+@media (max-width: 1024px) {
+  .site-nav .brand {
+    height: calc(24 * var(--u));
+    gap: calc(6 * var(--u));
+  }
+  .brand-mark-svg {
+    width: calc(23 * var(--u));
+    height: calc(23 * var(--u));
+  }
+  .brand-wordmark {
+    font-size: calc(17 * var(--u));
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav .brand {
+    height: 28px;
+    gap: 6px;
+    margin: 0;
+  }
+  .brand-mark-svg {
+    width: 24px;
+    height: 24px;
+  }
+  .brand-wordmark {
+    font-size: 17px;
+    letter-spacing: -0.4px;
+  }
+}
+
+/* Interactive Cryptora Product Preview inside .hero-product-frame */
+.cryptora-stage-app {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  background: #f5f5f9;
+  color: #111111;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+}
+
+.cryptora-stage-sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e7e7f0;
+  padding: clamp(10px, 1.8vw, 26px) clamp(8px, 1.3vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.cryptora-stage-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(11px, 1.25vw, 18px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.cryptora-stage-brand svg {
+  width: clamp(16px, 1.7vw, 24px);
+  height: clamp(16px, 1.7vw, 24px);
+  flex-shrink: 0;
+}
+
+.cryptora-stage-nav {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3px, 0.5vw, 7px);
+  margin-top: clamp(8px, 1.5vw, 22px);
+}
+
+.cryptora-stage-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(5px, 0.65vw, 9px) clamp(7px, 0.8vw, 12px);
+  border-radius: 10px;
+  font-size: clamp(9px, 0.9vw, 13px);
+  font-weight: 500;
+  color: #5b5b74;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cryptora-stage-nav-item.is-active {
+  background: #ededff;
+  color: #5150ff;
+}
+
+.cryptora-stage-nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.cryptora-stage-algo-pill {
+  padding: clamp(6px, 0.8vw, 12px);
+  border-radius: 12px;
+  background: #fafafc;
+  border: 1px solid #e7e7f0;
+  font-size: clamp(8px, 0.78vw, 11.5px);
+  color: #5b5b74;
+  line-height: 1.35;
+}
+
+.cryptora-stage-algo-pill strong {
+  display: block;
+  color: #111111;
+  font-size: clamp(9px, 0.88vw, 13px);
+  margin-bottom: 2px;
+}
+
+.cryptora-stage-main {
+  padding: clamp(10px, 1.8vw, 26px) clamp(12px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vw, 16px);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cryptora-stage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cryptora-stage-title {
+  font-size: clamp(11px, 1.35vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #111111;
+  margin: 0;
+}
+
+.cryptora-stage-open-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: clamp(4px, 0.55vw, 8px) clamp(8px, 1vw, 15px);
+  border-radius: 999px;
+  background: #5150ff;
+  color: #ffffff;
+  font-size: clamp(9px, 0.85vw, 13px);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease;
+}
+
+.cryptora-stage-open-link:hover {
+  background: #3f3ee6;
+}
+
+.cryptora-stage-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.95fr;
+  gap: clamp(8px, 1.2vw, 18px);
+  flex: 1;
+  min-height: 0;
+}
+
+.cryptora-stage-card {
+  background: #ffffff;
+  border: 1px solid #e7e7f0;
+  border-radius: clamp(10px, 1.2vw, 18px);
+  padding: clamp(10px, 1.3vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 0.85vw, 12px);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cryptora-stage-checks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(5px, 0.7vw, 10px);
+}
+
+.cryptora-stage-check-pill {
+  background: #fafafc;
+  border: 1px solid #e7e7f0;
+  border-radius: 10px;
+  padding: clamp(5px, 0.65vw, 9px) clamp(7px, 0.8vw, 11px);
+  font-size: clamp(8px, 0.78vw, 11.5px);
+  color: #5b5b74;
+}
+
+.cryptora-stage-check-pill strong {
+  display: block;
+  margin-top: 2px;
+  color: #16794b;
+  font-size: clamp(8.5px, 0.84vw, 12.5px);
+}
+
+.cryptora-stage-check-pill strong.is-fail {
+  color: #c92623;
+}
+
+.cryptora-stage-mascot-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.cryptora-stage-mascot-img {
+  width: clamp(34px, 4.2vw, 62px);
+  height: clamp(34px, 4.2vw, 62px);
+  border-radius: 14px;
+  background: #ededff;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cryptora-stage-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: clamp(8px, 0.8vw, 12px);
+  font-weight: 600;
+  width: fit-content;
+}
+
+.cryptora-stage-status-badge.is-authentic {
+  background: #def6e4;
+  color: #16794b;
+}
+
+.cryptora-stage-status-badge.is-tampered {
+  background: #ffe3e1;
+  color: #c92623;
+}
+
+.cryptora-stage-status-badge.is-invalid {
+  background: #fff0d8;
+  color: #c45100;
+}
+
+.cryptora-stage-msg {
+  font-size: clamp(10px, 1.05vw, 15px);
+  font-weight: 500;
+  color: #111111;
+  margin: 4px 0 2px;
+  line-height: 1.3;
+}
+
+.cryptora-stage-sub {
+  font-size: clamp(8.5px, 0.82vw, 12.5px);
+  color: #5b5b74;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.cryptora-stage-mono-box {
+  background: #fafafc;
+  border: 1px solid #e7e7f0;
+  border-radius: 10px;
+  padding: clamp(6px, 0.8vw, 11px) clamp(8px, 1vw, 14px);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(7.5px, 0.76vw, 11.5px);
+  color: #3a3a4d;
+  display: grid;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.cryptora-stage-mono-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cryptora-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(4px, 0.6vw, 8px);
+}
+
+.cryptora-stage-btn {
+  appearance: none;
+  border: 1px solid #dcdce8;
+  background: #ffffff;
+  color: #111111;
+  border-radius: 999px;
+  padding: clamp(4px, 0.5vw, 8px) clamp(8px, 0.9vw, 14px);
+  font-family: inherit;
+  font-size: clamp(8.5px, 0.82vw, 12.5px);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.cryptora-stage-btn:hover {
+  border-color: #5150ff;
+  color: #5150ff;
+}
+
+.cryptora-stage-btn.is-primary {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.cryptora-stage-btn.is-primary:hover {
+  background: #5150ff;
+  border-color: #5150ff;
+  color: #ffffff;
+}
+
+.cryptora-stage-btn.is-danger:hover {
+  border-color: #ef3936;
+  color: #ef3936;
+}
+
+.cryptora-stage-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(6px, 0.8vw, 10px);
+}
+
+.cryptora-stage-metric {
+  background: #fafafc;
+  border: 1px solid #ececf4;
+  border-radius: 10px;
+  padding: clamp(6px, 0.8vw, 12px);
+}
+
+.cryptora-stage-metric-label {
+  font-size: clamp(7.5px, 0.72vw, 11px);
+  color: #5b5b74;
+  display: block;
+}
+
+.cryptora-stage-metric-val {
+  font-size: clamp(11px, 1.25vw, 18px);
+  font-weight: 600;
+  color: #111111;
+  letter-spacing: -0.02em;
+}
+
+.cryptora-stage-compare-bars {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 0.7vw, 10px);
+}
+
+.cryptora-stage-bar-row {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(8px, 0.78vw, 11.5px);
+}
+
+.cryptora-stage-bar-track {
+  height: clamp(6px, 0.65vw, 9px);
+  background: #ededf5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.cryptora-stage-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #5150ff;
+}
+
+.cryptora-stage-bar-fill.is-classical {
+  background: #ff581e;
+}
+
+@media (max-width: 768px) {
+  .cryptora-stage-app {
+    grid-template-columns: 1fr;
+  }
+  .cryptora-stage-sidebar {
+    display: none;
+  }
+  .cryptora-stage-grid {
+    grid-template-columns: 1fr;
+  }
+  .cryptora-stage-card--right {
+    display: none;
+  }
+  .cryptora-stage-mono-box {
+    display: none;
+  }
+}
+
+/* Custom Getting Started step visuals matching Kerny's exact white pill & dashed connector artwork */
+.gs-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16 * var(--u));
+  font-family: 'DM Sans', sans-serif;
+  position: relative;
+}
+
+.gs-pill {
+  background: #ffffff;
+  border-radius: calc(16 * var(--u));
+  box-shadow: 0 calc(10 * var(--u)) calc(28 * var(--u)) rgb(17 17 34 / 0.08);
+  border: 1px solid rgb(17 17 34 / 0.06);
+  padding: calc(11 * var(--u)) calc(16 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 500;
+  color: #111111;
+  max-width: 100%;
+}
+
+.gs-pill-badge {
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: #5150ff;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: calc(13 * var(--u));
+}
+
+.getting-started-card-visual-slot .gs-pill-mascot {
+  width: calc(38 * var(--u)) !important;
+  height: calc(38 * var(--u)) !important;
+  border-radius: calc(10 * var(--u));
+  object-fit: cover !important;
+  flex-shrink: 0;
+}
+
+.getting-started-card-visual-slot .gs-tile-icon {
+  width: calc(42 * var(--u)) !important;
+  height: calc(42 * var(--u)) !important;
+  object-fit: contain !important;
+  flex-shrink: 0;
+}
+
+.gs-report-card {
+  width: 100%;
+  max-width: calc(312 * var(--u));
+  background: #ffffff;
+  border-radius: calc(18 * var(--u));
+  box-shadow: 0 calc(12 * var(--u)) calc(30 * var(--u)) rgb(17 17 34 / 0.08);
+  padding: calc(14 * var(--u)) calc(14 * var(--u));
+  display: grid;
+  gap: calc(10 * var(--u));
+}
+
+.gs-report-head {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  min-width: 0;
+}
+
+.gs-report-head > div {
+  min-width: 0;
+}
+
+.gs-connector {
+  width: calc(36 * var(--u));
+  height: calc(32 * var(--u));
+  color: #9e9eb8;
+}
+
+.gs-flow-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  width: 100%;
+}
+
+.gs-square-tile {
+  width: calc(74 * var(--u));
+  height: calc(74 * var(--u));
+  border-radius: calc(18 * var(--u));
+  background: #ffffff;
+  box-shadow: 0 calc(10 * var(--u)) calc(26 * var(--u)) rgb(17 17 34 / 0.09);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gs-status-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+  margin-top: calc(14 * var(--u));
+}
+
+.gs-tag {
+  padding: calc(5 * var(--u)) calc(11 * var(--u));
+  border-radius: calc(8 * var(--u));
+  font-size: calc(12 * var(--u));
+  font-weight: 600;
+  color: #ffffff;
+  background: #3ab87b;
+}
+
+.gs-tag.is-red {
+  background: #ef3936;
+}
+
+.gs-tag.is-indigo {
+  background: #5150ff;
+}
+
+.gs-report-head strong {
+  display: block;
+  font-size: calc(13.5 * var(--u));
+  color: #111111;
+  line-height: 1.2;
+}
+
+.gs-report-head span {
+  display: block;
+  font-size: calc(11 * var(--u));
+  color: #5b5b74;
+}
+
+.gs-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: calc(8 * var(--u));
+}
+
+.gs-mini-stat {
+  background: #fafafc;
+  border-radius: calc(10 * var(--u));
+  padding: calc(8 * var(--u)) calc(10 * var(--u));
+  border: 1px solid #ededf5;
+}
+
+.gs-mini-stat span {
+  display: block;
+  font-size: calc(10.5 * var(--u));
+  color: #5b5b74;
+}
+
+.gs-mini-stat strong {
+  display: block;
+  font-size: calc(12.5 * var(--u));
+  margin-top: 2px;
+}
+
+.gs-mini-stat strong.is-ok { color: #16794b; }
+.gs-mini-stat strong.is-bad { color: #ef3936; }
+.gs-mini-stat strong.is-pqc { color: #5150ff; }
+
+/* QuantumSeal 7-Feature Suite & Tamper X-Ray Highlight on Landing Page */
+.qs-suite-section {
+  background: #111111;
+  color: #ffffff;
+  padding: clamp(56px, 6vw, 100px) clamp(20px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.qs-suite-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.qs-suite-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.qs-suite-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7877ff;
+  margin: 0 0 10px;
+}
+
+.qs-suite-title {
+  font-size: clamp(28px, 3.6vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.qs-suite-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.qs-feature-link-card {
+  background: #1a1b22;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 24px;
+  text-decoration: none;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.qs-feature-link-card:hover {
+  transform: translateY(-3px);
+  border-color: #7877ff;
+  background: #20212b;
+}
+
+.qs-feature-tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(81, 80, 255, 0.22);
+  color: #b4b3ff;
+}
+
+.qs-feature-tag.is-addon {
+  background: rgba(255, 88, 30, 0.2);
+  color: #ffa280;
+}
+
+.qs-feature-link-card h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.qs-feature-link-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.qs-feature-cta {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #7877ff;
+}
+
+/* Highlighted Tamper X-Ray Innovation Section */
+.qs-xray-section {
+  background: #fafafc;
+  padding: clamp(56px, 6vw, 96px) clamp(20px, 4vw, 64px);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.qs-xray-card {
+  max-width: 1240px;
+  margin: 0 auto;
+  background: #111111;
+  color: #ffffff;
+  border-radius: 36px;
+  padding: clamp(28px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.qs-xray-preview {
+  background: #1b1c24;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.qs-xray-heatmap {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.qs-xray-chunk {
+  height: 26px;
+  border-radius: 6px;
+  background: #3ab87b;
+}
+
+.qs-xray-chunk.is-red { background: #ef3936; }
+.qs-xray-chunk.is-amber { background: #ff9f1c; }
+.qs-xray-chunk.is-grey { background: #4a4c5e; }
+
+@media (max-width: 900px) {
+  .qs-xray-card {
+    grid-template-columns: 1fr;
+  }
+}
+

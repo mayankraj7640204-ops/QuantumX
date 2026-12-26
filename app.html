@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuantumSeal Dashboard — Post-Quantum Software Verification</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="./assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/src/styles/app.css">
+</head>
+<body>
+  <div class="qs-layout" id="qs-app-root" hidden>
+    <aside class="qs-sidebar" id="qs-sidebar" aria-label="Dashboard navigation">
+      <div>
+        <a class="qs-sidebar-brand" href="./index.html">
+          <svg viewBox="0 0 27.3945 27.3945" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="27.3945" height="27.3945" rx="5.4789" fill="#111318"/>
+            <path d="M6.52945 5.90793H8.16324L7.33316 6.74484L7.77066 7.2009L9.05289 5.90793H10.5519L8.50894 7.96945L8.94644 8.42551L11.4406 5.90793H12.9396L9.68472 9.19406L10.1222 9.65012L13.8293 5.90793H15.3283L10.8605 10.4187L11.2589 10.8337L16.1378 5.90793H17.6378L11.9972 11.6023L12.3957 12.0173L18.4464 5.90793H19.9455L13.133 12.7859L13.5216 13.1902L20.7355 5.90793H22.2345L14.2599 13.9597L21.2423 21.2312H6.52847V5.90695L6.52945 5.90793Z" fill="white"/>
+          </svg>
+          <div>
+            <span>QuantumSeal</span>
+            <span class="qs-sidebar-brand-sub">PQC Verification</span>
+          </div>
+        </a>
+
+        <div class="qs-sidebar-section-label">Module Index</div>
+        <nav class="qs-nav-list">
+          <button type="button" class="qs-nav-item is-active" data-route="/dashboard"><span class="qs-nav-num">01</span>Overview</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/keys"><span class="qs-nav-num">02</span>Quantum Key Vault</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/sign"><span class="qs-nav-num">03</span>Quantum Sign</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/verify"><span class="qs-nav-num">04</span>Quantum Verify</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/trust"><span class="qs-nav-num">05</span>Trust &amp; Security</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/migration"><span class="qs-nav-num">06</span>Migration Guard</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/attack-lab"><span class="qs-nav-num">07</span>Attack Lab</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/analytics"><span class="qs-nav-num">08</span>Batch &amp; Benchmarks</button>
+          <button type="button" class="qs-nav-item is-xray" data-route="/dashboard/tamper-xray"><span class="qs-nav-num">09</span>Tamper X-Ray</button>
+          <button type="button" class="qs-nav-item" data-route="/dashboard/settings"><span class="qs-nav-num">10</span>Settings</button>
+          <button type="button" class="qs-nav-item is-logout" id="btn-logout"><span class="qs-nav-num">→</span>Logout</button>
+        </nav>
+
+        <div class="qs-sidebar-callout">
+          <strong>Browser-Side PQC</strong>
+          ML-DSA-65 &amp; SHA3-256 run locally. Private keys never leave your browser.
+        </div>
+      </div>
+
+      <div class="qs-sidebar-footer">
+        <img class="qs-sidebar-mascot" src="./analyst-mascot.webp" alt="Cryptora mascot">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-user-name>Publisher</div>
+          <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-user-email>Supabase Auth</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="qs-main">
+      <div class="qs-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="qs-mobile-menu-btn" id="btn-mobile-sidebar">Menu</button>
+          <div>
+            <div style="font-size:14.5px;font-weight:600;">QuantumSeal — Post-Quantum Package Verification</div>
+            <div class="qs-topbar-meta">NIST FIPS 204 ML-DSA · SHA3-256 · Supabase Authenticated</div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn--sm" id="btn-back-dashboard" hidden>← Back to Dashboard</button>
+          <button type="button" class="btn btn--primary btn--sm" id="btn-hero-demo">Run Hero Demo (ZIP → Tamper X-Ray)</button>
+          <button type="button" class="btn btn--sm" id="btn-toggle-sidebar" title="Collapse or expand feature sidebar">Collapse Sidebar</button>
+          <a class="btn btn--sm" href="./index.html">Landing Page</a>
+        </div>
+      </div>
+
+      <div class="qs-content-wrap">
+        <div class="qs-section-header">
+          <p class="qs-section-eyebrow" id="qs-section-eyebrow">SECTION 01 · OVERVIEW</p>
+          <h1 class="qs-page-title" id="qs-view-title">Security Overview</h1>
+          <p class="qs-page-sub" id="qs-view-sub">Post-quantum software supply-chain integrity powered by Cryptora.</p>
+        </div>
+
+      <!-- 0. OVERVIEW -->
+      <section class="app-panel is-active" data-view="/dashboard">
+        <div class="qs-kpi-grid">
+          <div class="qs-kpi-card"><span>Total Files Signed</span><strong data-stat-signed>0</strong></div>
+          <div class="qs-kpi-card"><span>Total Files Verified</span><strong data-stat-verified>0</strong></div>
+          <div class="qs-kpi-card"><span>Security Threats Detected</span><strong style="color:var(--red);" data-stat-threats>0</strong></div>
+          <div class="qs-kpi-card"><span>Active Cryptographic Keys</span><strong style="color:var(--indigo);" data-stat-keys>0</strong></div>
+        </div>
+
+        <div class="panel-grid">
+          <div class="card card--full">
+            <h2 class="card-title">Quick Access — All QuantumSeal Modules</h2>
+            <p class="card-desc">Jump directly into any of the 5 core features, 2 add-ons, or Tamper X-Ray forensic analyzer.</p>
+            <div class="shortcut-grid">
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/keys"><strong>1. Quantum Key Vault</strong><span>ML-DSA-44/65/87, SLH-DSA, Ed25519, ECDSA, RSA-3072</span></button>
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/sign"><strong>2. Quantum Sign</strong><span>SHA3-256 + 64KB Merkle + ZIP .qseal manifests</span></button>
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/verify"><strong>3. Quantum Verify</strong><span>8-step verification &amp; 7 security verdicts</span></button>
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/trust"><strong>4. Trust &amp; Security</strong><span>Trusted keys, revocation &amp; rollback protection</span></button>
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/migration"><strong>5. Migration Guard</strong><span>Readiness assessment &amp; PQC policy editor</span></button>
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/attack-lab"><strong>6. Attack Lab</strong><span>10 live supply-chain attack simulations</span></button>
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/analytics"><strong>7. Batch &amp; Benchmarks</strong><span>Multi-file verification + live browser timings</span></button>
+              <button type="button" class="shortcut-card" data-nav-go="/dashboard/tamper-xray" style="border-color:#ffaa8a;"><strong>★ Tamper X-Ray</strong><span>ZIP file map, 64KB heatmap &amp; forensic report</span></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Recent Verification Results</h2>
+            <div class="key-list" id="overview-verifications"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Quantum Readiness &amp; Security Events</h2>
+            <div class="mono-block" id="overview-readiness" style="margin-bottom:12px;">Loading readiness from Supabase…</div>
+            <div class="key-list" id="overview-events"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. QUANTUM KEY VAULT -->
+      <section class="app-panel" data-view="/dashboard/keys">
+        <div class="panel-grid">
+          <div class="card">
+            <h2 class="card-title">Generate Cryptographic Key Pair</h2>
+            <p class="card-desc">Browser-side key generation only. Private keys never leave your browser.</p>
+            <div class="field-row">
+              <label class="field-label" for="kv-algo">Algorithm</label>
+              <select id="kv-algo" class="select">
+                <option value="ML-DSA-65" selected>ML-DSA-65 (NIST FIPS 204 · Level 3 Post-Quantum)</option>
+                <option value="ML-DSA-44">ML-DSA-44 (NIST FIPS 204 · Level 2 Post-Quantum)</option>
+                <option value="ML-DSA-87">ML-DSA-87 (NIST FIPS 204 · Level 5 Post-Quantum)</option>
+                <option value="SLH-DSA-SHA2-128f">SLH-DSA-SHA2-128f (NIST FIPS 205 · Hash PQC)</option>
+                <option value="SLH-DSA-SHAKE-128f">SLH-DSA-SHAKE-128f (NIST FIPS 205 · Hash PQC)</option>
+                <option value="Ed25519">Ed25519 (Classical Comparison)</option>
+                <option value="ECDSA-P256">ECDSA P-256 (Classical Comparison)</option>
+                <option value="RSA-3072">RSA-3072 (Classical WebCrypto Comparison)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="kv-label">Key Label</label>
+              <input id="kv-label" class="input" type="text" placeholder="e.g. Production Release Key 2026">
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary" id="btn-kv-generate">Generate Key Pair</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Import Key File (<code>.qpub</code> or Encrypted <code>.qkey.enc.json</code>)</h2>
+            <p class="card-desc">Import a trusted public key (.qpub) or restore a PBKDF2 + AES-256-GCM encrypted private key.</p>
+            <div class="field-row">
+              <label class="field-label" for="kv-import-file">Select Key File</label>
+              <input id="kv-import-file" type="file" accept=".json,.qpub" class="input">
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="kv-import-pass">Decryption Password (for encrypted private keys)</label>
+              <input id="kv-import-pass" type="password" class="input" placeholder="Enter export password">
+            </div>
+            <button type="button" class="btn btn--indigo" id="btn-kv-import">Import Key</button>
+          </div>
+
+          <div class="card card--full">
+            <h2 class="card-title">Key Vault &amp; Trust Status</h2>
+            <div class="key-list" id="kv-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. QUANTUM SIGN -->
+      <section class="app-panel" data-view="/dashboard/sign">
+        <div class="panel-grid">
+          <div class="card">
+            <h2 class="card-title">Sign File or ZIP Package</h2>
+            <p class="card-desc">Generates SHA3-256 file hash, 64 KB chunk hashes, Merkle root, ZIP entries, and canonical .qseal manifest.</p>
+            <label class="dropzone" for="sign-file-input" id="sign-dropzone">
+              <strong>Drag &amp; drop file or ZIP package here</strong>
+              <span id="sign-file-meta">No file selected yet — or click "Load Sample ZIP" below</span>
+              <input id="sign-file-input" type="file" hidden>
+            </label>
+            <div class="btn-row" style="margin-bottom:14px;">
+              <button type="button" class="btn btn--sm" id="btn-sign-load-zip">Load Sample ZIP (quantumseal-cli-2.4.0.zip)</button>
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="sign-pkg-name">Package Name</label>
+              <input id="sign-pkg-name" class="input" type="text" value="quantumseal-cli">
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="sign-pkg-version">Version</label>
+              <input id="sign-pkg-version" class="input" type="text" value="2.4.0">
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="sign-key-select">Primary Private Key</label>
+              <select id="sign-key-select" class="select"></select>
+            </div>
+            <div class="field-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;">
+                <input type="checkbox" id="sign-hybrid-toggle">
+                Enable Hybrid Signing Mode (Primary + Classical Ed25519 co-signature)
+              </label>
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-sign-execute">Sign Package &amp; Generate .qseal</button>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Generated <code>.qseal</code> Manifest</h2>
+            <div class="mono-block" id="sign-result-summary" style="margin-bottom:12px;">Sign a file or ZIP to view SHA3-256, Merkle root, and signature details.</div>
+            <textarea id="sign-manifest-json" class="textarea" readonly style="min-height:240px;"></textarea>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn--indigo" id="btn-sign-download">Download .qseal</button>
+              <button type="button" class="btn" id="btn-sign-to-verify">Send to Quantum Verify →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. QUANTUM VERIFY -->
+      <section class="app-panel" data-view="/dashboard/verify">
+        <div class="panel-grid">
+          <div class="card">
+            <h2 class="card-title">Upload Package &amp; <code>.qseal</code> Manifest</h2>
+            <p class="card-desc">Runs all 8 cryptographic, trust, revocation, rollback, and Migration Guard checks.</p>
+            <label class="dropzone" for="verify-file-input">
+              <strong>Upload downloaded file / ZIP package</strong>
+              <span id="verify-file-meta">No package loaded</span>
+              <input id="verify-file-input" type="file" hidden>
+            </label>
+            <div class="field-row">
+              <label class="field-label" for="verify-manifest-file">Upload <code>.qseal</code> Manifest File</label>
+              <input id="verify-manifest-file" type="file" accept=".json,.qseal" class="input">
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="verify-manifest-json">Manifest JSON</label>
+              <textarea id="verify-manifest-json" class="textarea" spellcheck="false"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary" id="btn-verify-run">Run 8-Step Verification</button>
+              <button type="button" class="btn btn--danger btn--sm" id="btn-verify-tamper-copy">Modify Copy (+Payload) to Test</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Verification Verdict</h2>
+            <div class="verify-banner is-authentic" id="verify-banner">
+              <img src="./analyst-mascot.webp" alt="Cryptora mascot">
+              <div>
+                <span class="badge badge--ok" id="verify-verdict-badge">READY</span>
+                <h3 id="verify-verdict-title">Upload or send a package to verify</h3>
+                <p id="verify-verdict-desc">QuantumSeal checks structure, signature, fingerprint, trust, revocation, hash, rollback, and policy.</p>
+              </div>
+            </div>
+            <div class="mono-block" id="verify-meta-block" style="margin-bottom:12px;">Signer: — | Algorithm: — | Readiness: —</div>
+            <div class="key-list" id="verify-checks-list"></div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn--indigo" id="btn-verify-open-xray" hidden>Open Tamper X-Ray Forensics →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TRUST & SECURITY -->
+      <section class="app-panel" data-view="/dashboard/trust">
+        <div class="panel-grid">
+          <div class="card">
+            <h2 class="card-title">Trusted Public-Key Registry</h2>
+            <p class="card-desc">Only keys marked Trusted can pass Signer Trust Validation. Revoked keys are automatically untrusted.</p>
+            <div class="key-list" id="trust-keys-list"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Key Revocation &amp; Reasons</h2>
+            <p class="card-desc">Distinguish between compromised keys and superseded/rotated keys.</p>
+            <div class="field-row">
+              <label class="field-label" for="rev-key-select">Select Key ID</label>
+              <select id="rev-key-select" class="select"></select>
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="rev-type-select">Revocation Classification</label>
+              <select id="rev-type-select" class="select">
+                <option value="compromised">Compromised Key (Security Incident)</option>
+                <option value="superseded">Superseded Key (Routine Rotation)</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="rev-reason-input">Reason</label>
+              <input id="rev-reason-input" class="input" type="text" placeholder="e.g. Build server key exposure">
+            </div>
+            <button type="button" class="btn btn--danger" id="btn-rev-submit">Revoke Key</button>
+            <div class="key-list" id="trust-revocations-list" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="card card--full">
+            <h2 class="card-title">Last-Known-Good Manifests &amp; Rollback Protection</h2>
+            <p class="card-desc">Automatically updated whenever a package passes cryptographic verification. Older versions trigger ROLLBACK DETECTED.</p>
+            <div class="key-list" id="trust-lkg-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. QUANTUM MIGRATION GUARD -->
+      <section class="app-panel" data-view="/dashboard/migration">
+        <div class="panel-grid">
+          <div class="card">
+            <h2 class="card-title">Verification Policy Editor</h2>
+            <p class="card-desc">Enforce post-quantum or hybrid signature policies during Quantum Verify.</p>
+            <div class="field-row">
+              <label class="field-label" for="mig-policy-name">Policy Name</label>
+              <input id="mig-policy-name" class="input" type="text" value="Enterprise PQC Enforcement">
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="mig-req-algo">Required Algorithm</label>
+              <select id="mig-req-algo" class="select">
+                <option value="ANY">Any Supported Algorithm</option>
+                <option value="ML-DSA-65">ML-DSA-65 Only</option>
+                <option value="ML-DSA-87">ML-DSA-87 Only</option>
+                <option value="SLH-DSA-SHA2-128f">SLH-DSA-SHA2-128f Only</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;">
+                <input type="checkbox" id="mig-block-classical"> Block Classical-Only Signatures (VULNERABLE state)
+              </label>
+            </div>
+            <div class="field-row">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;">
+                <input type="checkbox" id="mig-require-hybrid"> Require Hybrid or PQC Signatures (TRANSITIONAL+)
+              </label>
+            </div>
+            <button type="button" class="btn btn--indigo" id="btn-mig-save">Save Migration Policy</button>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Readiness Assessment &amp; Hybrid Upgrade</h2>
+            <div class="mono-block" id="mig-assessment-box" style="margin-bottom:14px;">Calculating…</div>
+            <button type="button" class="btn btn--primary" id="btn-mig-upgrade">Upgrade Active Manifest to Hybrid (ML-DSA-65 + Ed25519)</button>
+          </div>
+
+          <div class="card card--full">
+            <h2 class="card-title">Why Migrate from RSA/ECDSA to ML-DSA &amp; SLH-DSA?</h2>
+            <p class="card-desc" style="margin-bottom:0;">
+              <strong>VULNERABLE (Classical RSA / ECDSA / Ed25519):</strong> Relies on integer factorization or discrete logarithms, both solvable in polynomial time by Shor's algorithm on a fault-tolerant quantum computer.<br>
+              <strong>TRANSITIONAL (Hybrid):</strong> Combines classical signatures with ML-DSA for dual-assurance during migration.<br>
+              <strong>QUANTUM-SAFE (ML-DSA FIPS 204 &amp; SLH-DSA FIPS 205):</strong> Built on hard Module-LWE/SIS lattice problems and stateless cryptographic hash trees designed to resist both classical and quantum adversaries.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ATTACK LAB -->
+      <section class="app-panel" data-view="/dashboard/attack-lab">
+        <div class="card">
+          <h2 class="card-title">Attack Lab — 10 Live Supply-Chain Simulations</h2>
+          <p class="card-desc">Every simulation clones a clean ML-DSA-65 signed ZIP package, mutates the temporary copy, and runs the real QuantumVerify + Tamper X-Ray engines.</p>
+          <div class="shortcut-grid" id="attack-lab-grid" style="margin-bottom:18px;"></div>
+          <div class="verify-banner is-warning" id="attack-lab-result" hidden>
+            <img src="./analyst-mascot.webp" alt="Cryptora mascot">
+            <div>
+              <span class="badge badge--bad" id="attack-lab-verdict">MODIFIED</span>
+              <h3 id="attack-lab-title">Simulation Title</h3>
+              <p id="attack-lab-desc">Details</p>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--indigo" id="btn-attack-open-xray" hidden>Inspect Simulation in Tamper X-Ray →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. BATCH & BENCHMARK CENTER -->
+      <section class="app-panel" data-view="/dashboard/analytics">
+        <div class="panel-grid">
+          <div class="card card--full">
+            <h2 class="card-title">Batch Verification</h2>
+            <p class="card-desc">Upload multiple package files + .qseal manifests, or load a sample multi-package batch.</p>
+            <div class="btn-row" style="margin-bottom:14px;">
+              <button type="button" class="btn btn--primary" id="btn-batch-sample">Load &amp; Verify Sample Batch</button>
+              <label class="btn" for="batch-upload-input">Upload Files + .qseal</label>
+              <input id="batch-upload-input" type="file" multiple hidden>
+              <button type="button" class="btn btn--sm" id="btn-batch-csv">Export CSV</button>
+              <button type="button" class="btn btn--sm" id="btn-batch-json">Export JSON</button>
+            </div>
+            <div class="mono-block" id="batch-counts" style="margin-bottom:12px;">Authentic: 0 | Modified: 0 | Untrusted/Other: 0</div>
+            <table class="bench-table">
+              <thead><tr><th>Package</th><th>Algorithm</th><th>Verdict</th><th>Latency</th><th>Explanation</th></tr></thead>
+              <tbody id="batch-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="card card--full">
+            <h2 class="card-title">Cryptographic Benchmarks (Measured in Browser)</h2>
+            <p class="card-desc">Actual browser measurements on a 64 KB payload across ML-DSA-44/65/87, SLH-DSA, Ed25519, ECDSA P-256, and RSA-3072.</p>
+            <button type="button" class="btn btn--indigo" id="btn-bench-run" style="margin-bottom:14px;">Run Live Browser Benchmark</button>
+            <table class="bench-table">
+              <thead><tr><th>Algorithm</th><th>Source</th><th>Keygen</th><th>Sign</th><th>Verify</th><th>Public Key</th><th>Signature</th><th>Manifest</th></tr></thead>
+              <tbody id="bench-tbody"></tbody>
+            </table>
+            <div class="bench-bar-wrap" id="bench-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. TAMPER X-RAY -->
+      <section class="app-panel" data-view="/dashboard/tamper-xray">
+        <div class="panel-grid">
+          <div class="card card--full">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+              <div>
+                <h2 class="card-title">Tamper X-Ray — Forensic Investigation</h2>
+                <p class="card-desc" style="margin-bottom:0;">Real byte-level and ZIP-entry forensic analysis from your latest verification or attack simulation.</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn--sm" id="btn-xray-json">Download JSON Report</button>
+                <button type="button" class="btn btn--sm" id="btn-xray-print">Printable Report</button>
+                <button type="button" class="btn btn--indigo btn--sm" id="btn-xray-sign">Sign Report with ML-DSA</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Attack Classification &amp; Severity</h2>
+            <div id="xray-severity-badge" style="margin-bottom:10px;"></div>
+            <div class="key-list" id="xray-classifications"></div>
+            <h3 class="card-title" style="margin-top:16px;font-size:15px;">Last-Known-Good Comparison</h3>
+            <div class="mono-block" id="xray-lkg-box">No previous trusted version recorded for comparison.</div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">64 KB Byte-Level Tamper Heatmap</h2>
+            <p class="card-desc">Green: Unchanged · Red: Modified · Grey: Missing · Amber: Suspicious/Appended. Click a chunk to inspect byte offsets.</p>
+            <div class="xray-heatmap-grid" id="xray-heatmap"></div>
+            <div class="mono-block" id="xray-chunk-detail">Run a verification or Attack Lab simulation to populate chunk heatmap.</div>
+          </div>
+
+          <div class="card card--full">
+            <h2 class="card-title">Package File Map (ZIP Tree Diff)</h2>
+            <div class="key-list" id="xray-zip-tree"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. SETTINGS -->
+      <section class="app-panel" data-view="/dashboard/settings">
+        <div class="card">
+          <h2 class="card-title">Account &amp; Supabase Connection</h2>
+          <div class="mono-block" id="settings-info">Loading…</div>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

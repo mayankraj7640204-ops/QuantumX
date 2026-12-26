@@ -1,0 +1,33 @@
+<svg width="1200" height="120" viewBox="0 0 1200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes snowDrift {
+      0% { transform: translateY(-10px); opacity: 0; }
+      20% { opacity: 0.85; }
+      100% { transform: translateY(125px); opacity: 0; }
+    }
+    @keyframes pulseStar {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    .s1 { animation: snowDrift 5s linear infinite; }
+    .s2 { animation: snowDrift 6.5s linear infinite -2s; }
+    .s3 { animation: snowDrift 7.2s linear infinite -4s; }
+    .star { animation: pulseStar 2s ease-in-out infinite; }
+  </style>
+  <rect width="1200" height="120" rx="16" fill="#111318"/>
+  <g fill="#FFFFFF">
+    <circle class="s1" cx="120" cy="0" r="2.5"/>
+    <circle class="s2" cx="280" cy="0" r="2"/>
+    <circle class="s3" cx="440" cy="0" r="3"/>
+    <circle class="s1" cx="620" cy="0" r="2"/>
+    <circle class="s2" cx="790" cy="0" r="2.5"/>
+    <circle class="s3" cx="960" cy="0" r="2"/>
+    <circle class="s1" cx="1100" cy="0" r="3"/>
+  </g>
+  <text x="600" y="54" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">
+    Season's Greetings &amp; Quantum-Safe Releases
+  </text>
+  <text class="star" x="600" y="82" text-anchor="middle" fill="#FFD166" font-family="ui-monospace, Menlo, monospace" font-size="13">
+    ★ Built for QuantumX – Nexora HKBKCE · Cryptora PQC Guardian ★
+  </text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "name": "cryptora-pqc-verifier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cryptora — Post-Quantum Software Package Verification (QuantumX Nexora HKBKCE)",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "dependencies": {
+    "@noble/curves": "^1.8.1",
+    "@noble/hashes": "^1.7.1",
+    "@noble/post-quantum": "^0.4.1",
+    "@supabase/supabase-js": "^2.120.0",
+    "fflate": "^0.8.4"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

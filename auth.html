@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In — QuantumSeal (Cryptora PQC)</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="./assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/src/styles/app.css">
+  <style>
+    .auth-wrap {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+      background: radial-gradient(circle at top right, #ededff 0%, #fafafc 45%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #e5e5f0;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(24, 24, 60, 0.08);
+    }
+    .auth-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .auth-mascot {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #ededff;
+      object-fit: cover;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f3f3f8;
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .auth-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #5b5b74;
+      cursor: pointer;
+    }
+    .auth-tab.is-active {
+      background: #ffffff;
+      color: #111111;
+      box-shadow: 0 2px 8px rgba(17, 17, 34, 0.08);
+    }
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap .input {
+      padding-right: 46px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 10px;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: #5b5b74;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 8px;
+    }
+    .pw-toggle:hover { color: #5150ff; background: #ededff; }
+    .auth-alert {
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .auth-alert.is-visible { display: block; }
+    .auth-alert.is-error { background: #ffe3e1; color: #b91c1c; border: 1px solid #f5b4b2; }
+    .auth-alert.is-success { background: #def6e4; color: #166534; border: 1px solid #a8e2b8; }
+    .auth-alert.is-info { background: #ededff; color: #3d3cc7; border: 1px solid #cfd0ff; }
+    .auth-footer-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      font-size: 13.5px;
+      color: #5b5b74;
+    }
+    .auth-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #5150ff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .sb-setup-box {
+      background: #fafafc;
+      border: 1px dashed #c7c7e2;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-top">
+        <a class="app-brand" href="./index.html" aria-label="QuantumSeal home">
+          <svg viewBox="0 0 27.3945 27.3945" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="27.3945" height="27.3945" rx="5.4789" fill="#5150FF"/>
+            <path d="M6.52945 5.90793H8.16324L7.33316 6.74484L7.77066 7.2009L9.05289 5.90793H10.5519L8.50894 7.96945L8.94644 8.42551L11.4406 5.90793H12.9396L9.68472 9.19406L10.1222 9.65012L13.8293 5.90793H15.3283L10.8605 10.4187L11.2589 10.8337L16.1378 5.90793H17.6378L11.9972 11.6023L12.3957 12.0173L18.4464 5.90793H19.9455L13.133 12.7859L13.5216 13.1902L20.7355 5.90793H22.2345L14.2599 13.9597L21.2423 21.2312H6.52847V5.90695L6.52945 5.90793Z" fill="white"/>
+          </svg>
+          <span>QuantumSeal</span>
+        </a>
+        <img class="auth-mascot" src="./analyst-mascot.webp" alt="Cryptora mascot">
+      </div>
+
+      <h1 class="card-title" id="auth-heading" style="font-size:24px;">Access QuantumSeal</h1>
+      <p class="card-desc" id="auth-sub">Sign in to manage post-quantum keys, sign packages, and inspect Tamper X-Ray forensics.</p>
+
+      <div class="sb-setup-box" id="sb-setup-box" hidden>
+        <div class="field-row" style="margin-bottom:10px;">
+          <label class="field-label" for="sb-url-input">Supabase Project URL (<code>https://&lt;ref&gt;.supabase.co</code>)</label>
+          <input id="sb-url-input" class="input" type="url" placeholder="https://your-project-ref.supabase.co">
+        </div>
+        <button type="button" class="btn btn--sm btn--indigo" id="btn-save-sb-url">Connect Supabase URL</button>
+      </div>
+
+      <div class="auth-tabs" id="auth-mode-tabs">
+        <button type="button" class="auth-tab is-active" data-auth-mode="signin">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+      </div>
+
+      <div class="auth-alert" id="auth-alert" role="alert"></div>
+
+      <form id="auth-form" novalidate>
+        <div class="field-row" id="field-fullname" hidden>
+          <label class="field-label" for="auth-fullname">Full Name</label>
+          <input id="auth-fullname" class="input" type="text" autocomplete="name" placeholder="Ada Lovelace">
+        </div>
+
+        <div class="field-row">
+          <label class="field-label" for="auth-email">Work Email</label>
+          <input id="auth-email" class="input" type="email" autocomplete="email" required placeholder="you@company.com">
+        </div>
+
+        <div class="field-row" id="field-password">
+          <label class="field-label" for="auth-password">Password</label>
+          <div class="pw-wrap">
+            <input id="auth-password" class="input" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+            <button type="button" class="pw-toggle" data-pw-toggle="auth-password">Show</button>
+          </div>
+        </div>
+
+        <div class="field-row" id="field-confirm" hidden>
+          <label class="field-label" for="auth-confirm">Confirm Password</label>
+          <div class="pw-wrap">
+            <input id="auth-confirm" class="input" type="password" autocomplete="new-password" placeholder="Re-enter password">
+            <button type="button" class="pw-toggle" data-pw-toggle="auth-confirm">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--indigo" id="auth-submit-btn" style="width:100%;padding:13px 18px;font-size:15px;">
+          Sign In to QuantumSeal
+        </button>
+      </form>
+
+      <div class="auth-footer-links">
+        <button type="button" class="auth-link-btn" id="btn-forgot-pw">Forgot password?</button>
+        <a class="auth-link-btn" href="./index.html">← Back to home</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/auth.js"></script>
+</body>
+</html>
+

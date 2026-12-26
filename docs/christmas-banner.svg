@@ -1,0 +1,101 @@
+<svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1026"/>
+      <stop offset="55%" stop-color="#14183D"/>
+      <stop offset="100%" stop-color="#1C1442"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="120" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5150FF"/>
+      <stop offset="100%" stop-color="#7877FF"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes fall1 {
+      0% { transform: translateY(-20px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(320px); opacity: 0; }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes floatShield {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .flake-a { animation: fall1 6.5s linear infinite; }
+    .flake-b { animation: fall1 8.2s linear infinite; animation-delay: -2.4s; }
+    .flake-c { animation: fall1 7.4s linear infinite; animation-delay: -4.8s; }
+    .flake-d { animation: fall1 9.1s linear infinite; animation-delay: -1.1s; }
+    .light-r { animation: twinkle 1.8s ease-in-out infinite; transform-origin: center; }
+    .light-g { animation: twinkle 1.8s ease-in-out infinite 0.6s; transform-origin: center; }
+    .light-y { animation: twinkle 1.8s ease-in-out infinite 1.2s; transform-origin: center; }
+    .shield { animation: floatShield 3.6s ease-in-out infinite; }
+  </style>
+
+  <rect width="1200" height="300" rx="20" fill="url(#bgGrad)"/>
+
+  <!-- Festive String Lights -->
+  <path d="M0 18 Q150 48 300 18 T600 18 T900 18 T1200 18" stroke="#3B4268" stroke-width="2" fill="none"/>
+  <circle class="light-r" cx="80" cy="30" r="6" fill="#EF3936"/>
+  <circle class="light-g" cx="160" cy="33" r="6" fill="#3AB87B"/>
+  <circle class="light-y" cx="240" cy="26" r="6" fill="#FFD166"/>
+  <circle class="light-r" cx="380" cy="30" r="6" fill="#EF3936"/>
+  <circle class="light-g" cx="460" cy="33" r="6" fill="#3AB87B"/>
+  <circle class="light-y" cx="540" cy="25" r="6" fill="#FFD166"/>
+  <circle class="light-r" cx="680" cy="30" r="6" fill="#EF3936"/>
+  <circle class="light-g" cx="760" cy="33" r="6" fill="#3AB87B"/>
+  <circle class="light-y" cx="840" cy="26" r="6" fill="#FFD166"/>
+  <circle class="light-r" cx="980" cy="30" r="6" fill="#EF3936"/>
+  <circle class="light-g" cx="1060" cy="33" r="6" fill="#3AB87B"/>
+  <circle class="light-y" cx="1140" cy="25" r="6" fill="#FFD166"/>
+
+  <!-- Animated Snowflakes -->
+  <g fill="#FFFFFF">
+    <circle class="flake-a" cx="95" cy="0" r="3"/>
+    <circle class="flake-b" cx="210" cy="0" r="2.5"/>
+    <circle class="flake-c" cx="330" cy="0" r="3.5"/>
+    <circle class="flake-d" cx="450" cy="0" r="2"/>
+    <circle class="flake-a" cx="590" cy="0" r="3"/>
+    <circle class="flake-b" cx="720" cy="0" r="2.5"/>
+    <circle class="flake-c" cx="860" cy="0" r="3.5"/>
+    <circle class="flake-d" cx="990" cy="0" r="2.5"/>
+    <circle class="flake-a" cx="1110" cy="0" r="3"/>
+    <circle class="flake-b" cx="150" cy="0" r="2"/>
+    <circle class="flake-c" cx="520" cy="0" r="2.5"/>
+    <circle class="flake-d" cx="920" cy="0" r="3"/>
+  </g>
+
+  <!-- Minimal Christmas Tree Silhouettes -->
+  <g opacity="0.22" fill="#3AB87B">
+    <polygon points="1065,265 1105,180 1145,265"/>
+    <polygon points="1075,215 1105,150 1135,215"/>
+    <polygon points="1125,265 1155,205 1185,265"/>
+  </g>
+  <polygon class="light-y" points="1105,138 1108,146 1116,146 1110,151 1112,159 1105,154 1098,159 1100,151 1094,146 1102,146" fill="#FFD166"/>
+
+  <!-- QuantumSeal Floating Shield + Santa Hat Accent -->
+  <g class="shield" transform="translate(86, 86)">
+    <path d="M56 8L104 27V62C104 92 83 116 56 125C29 116 8 92 8 62V27L56 8Z" fill="url(#shieldGrad)" stroke="#9B9AFF" stroke-width="2.5"/>
+    <path d="M38 64L50 76L76 50" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Festive Santa Hat on Shield Corner -->
+    <path d="M74 16 C86 2, 106 8, 106 24 L72 26 Z" fill="#EF3936"/>
+    <rect x="69" y="21" width="38" height="9" rx="4.5" fill="#FFFFFF"/>
+    <circle cx="108" cy="24" r="6" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="235" y="132" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="46" font-weight="700" letter-spacing="-1.2">
+    QuantumSeal
+  </text>
+  <text x="235" y="170" fill="#B4B3FF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="500">
+    Post-Quantum Software Package Verification · Powered by Cryptora
+  </text>
+  <rect x="235" y="192" width="520" height="36" rx="18" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)"/>
+  <text x="255" y="215" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5">
+    ML-DSA (FIPS 204) · SLH-DSA (FIPS 205) · SHA3-256 · Tamper X-Ray
+  </text>
+</svg>
