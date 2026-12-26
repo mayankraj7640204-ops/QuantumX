@@ -16,6 +16,10 @@
   <img src="https://img.shields.io/badge/Client--Side-Zero%20Key%20Upload-111318?style=flat-square" alt="Zero Key Upload" />
 </p>
 
+<p align="center">
+  <img src="./docs/quantumseal-typing-overview.svg" alt="QuantumSeal Animated Overview Terminal" width="92%" />
+</p>
+
 > **"QuantumSeal doesn't just tell you whether software is authentic. It identifies what changed, where it changed, and what type of attack may have occurred, using quantum-resistant digital signatures."**
 
 ---
