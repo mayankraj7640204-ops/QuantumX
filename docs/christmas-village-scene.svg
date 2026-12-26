@@ -1,7 +1,7 @@
-<svg width="1200" height="440" viewBox="0 0 1200 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="1200" height="460" viewBox="0 0 1200 460" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <clipPath id="bannerClip">
-      <rect width="1200" height="440" rx="20"/>
+      <rect width="1200" height="460" rx="20"/>
     </clipPath>
 
     <!-- Winter Twilight to Warm Horizon Sky -->
@@ -225,10 +225,10 @@
     <path d="M0 268 L18 244 L34 268 L52 240 L70 268 L92 246 L112 268 L132 242 L152 268 L175 245 L196 268 L220 242 L242 268 L266 248 L288 268 L314 244 L336 268 L360 240 L384 268 L410 247 L434 268 L458 243 L482 268 L508 249 L532 268 L556 244 L580 268 L606 248 L632 268 L658 242 L682 268 L708 246 L734 268 L760 241 L786 268 L814 247 L840 268 L866 243 L892 268 L918 249 L944 268 L970 244 L996 268 L1022 246 L1048 268 L1076 240 L1102 268 L1128 245 L1154 268 L1178 243 L1200 268 L1200 295 L0 295 Z" fill="#1F3756"/>
 
     <!-- Rolling Snowy Hills -->
-    <path d="M0 292 Q280 262 590 290 Q880 265 1200 288 L1200 440 L0 440 Z" fill="url(#snowLight)"/>
-    <path d="M0 326 Q240 296 520 326 Q840 292 1200 325 L1200 440 L0 440 Z" fill="url(#snowPeach)"/>
-    <path d="M0 368 Q340 340 680 374 Q960 348 1200 372 L1200 440 L0 440 Z" fill="#D5E4F4"/>
-    <path d="M0 402 Q300 372 640 412 Q920 388 1200 406 L1200 440 L0 440 Z" fill="url(#snowShadow)"/>
+    <path d="M0 292 Q280 262 590 290 Q880 265 1200 288 L1200 460 L0 460 Z" fill="url(#snowLight)"/>
+    <path d="M0 326 Q240 296 520 326 Q840 292 1200 325 L1200 460 L0 460 Z" fill="url(#snowPeach)"/>
+    <path d="M0 368 Q340 340 680 374 Q960 348 1200 372 L1200 460 L0 460 Z" fill="#D5E4F4"/>
+    <path d="M0 408 Q300 378 640 418 Q920 394 1200 412 L1200 460 L0 460 Z" fill="url(#snowShadow)"/>
 
     <!-- Warm Window Reflections on Snow -->
     <ellipse cx="748" cy="348" rx="68" ry="18" fill="url(#warmReflect)"/>
@@ -383,8 +383,8 @@
       <circle class="flake-a" cx="1100" cy="0" r="3.0" opacity="0.88"/>
     </g>
 
-    <!-- QuantumSeal Branding Badge (Generously Sized, Crisp & Festive) -->
-    <g transform="translate(32, 20)">
+    <!-- QuantumSeal Branding Badge (Nestled in Snowy Valley — Sky & Sleigh Unobstructed) -->
+    <g transform="translate(274, 352)">
       <rect width="568" height="96" rx="18" fill="#0B132B" fill-opacity="0.82" stroke="url(#badgeBorder)" stroke-width="1.6"/>
       <!-- Shield Icon with Santa Hat -->
       <g transform="translate(18, 20)">
@@ -408,3 +408,4 @@
     </g>
   </g>
 </svg>
+
