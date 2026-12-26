@@ -200,3 +200,13 @@ document.getElementById('auth-form').addEventListener('submit', async (e) => {
   }
 });
 
+// Instant Demo Mode bypass
+const demoBypassBtn = document.getElementById('btn-demo-bypass');
+if (demoBypassBtn) {
+  demoBypassBtn.addEventListener('click', () => {
+    sessionStorage.setItem('quantumseal_demo_mode', 'true');
+    const cleanRoute = intendedRedirect.startsWith('/dashboard') ? intendedRedirect : '/dashboard';
+    window.location.replace(`./app.html?demo=1#${cleanRoute}`);
+  });
+}
+

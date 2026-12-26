@@ -967,6 +967,11 @@ document.getElementById('btn-hero-demo').addEventListener('click', async () => {
 
 // Logout
 document.getElementById('btn-logout').addEventListener('click', async () => {
+  if (sessionStorage.getItem('quantumseal_demo_mode') === 'true') {
+    sessionStorage.removeItem('quantumseal_demo_mode');
+    window.location.replace('./index.html');
+    return;
+  }
   const sb = getSupabaseClient();
   if (sb) await sb.auth.signOut();
   window.location.replace('./auth.html');
@@ -974,6 +979,30 @@ document.getElementById('btn-logout').addEventListener('click', async () => {
 
 // === Auth Bootstrapping ===
 (async () => {
+  const params = new URLSearchParams(window.location.search);
+  const demoRequested = params.get('demo') === '1' || sessionStorage.getItem('quantumseal_demo_mode') === 'true';
+
+  if (demoRequested) {
+    sessionStorage.setItem('quantumseal_demo_mode', 'true');
+    appState.isDemo = true;
+    appState.user = { id: 'demo-user', email: 'demo@quantumseal.local' };
+    appState.profile = {
+      full_name: 'Cryptora Demo',
+      email: 'demo@quantumseal.local · Demo Mode'
+    };
+
+    document.querySelector('[data-user-name]').textContent = appState.profile.full_name;
+    document.querySelector('[data-user-email]').textContent = appState.profile.email;
+    const logoutBtn = document.getElementById('btn-logout');
+    if (logoutBtn) logoutBtn.textContent = 'Exit Demo';
+
+    loadLocalVault();
+    document.getElementById('qs-app-root').hidden = false;
+    await refreshFromSupabase();
+    navigate(getCurrentRouteFromHash());
+    return;
+  }
+
   const sb = getSupabaseClient();
   if (!sb) {
     window.location.replace(`./auth.html?redirect=${encodeURIComponent(getCurrentRouteFromHash())}`);
